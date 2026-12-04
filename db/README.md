@@ -9,6 +9,15 @@
 - 访问方式：标准 JDBC（`java.sql`），驱动 `com.mysql:mysql-connector-j:8.4.0`
 - 端口：3306（本机）
 
+## 安装与启动
+
+- 安装：MySQL 8.0 Community Server（Windows 用 MSI 安装包，默认端口 3306，字符集选 `utf8mb4`）。
+- 启动：以管理员身份执行 `net start MySQL80`，或在「服务」中启动 `MySQL80`。
+- 停止：`net stop MySQL80`。
+- 验证已启动：`mysql -u root -p -e "SELECT VERSION();"`，应输出 `8.0.x`。
+- 账号要求：执行建库脚本的账号需要 `CREATE DATABASE` 与 `CREATE USER` 权限（通常用 root）；
+  应用运行只使用只读账号 `course_app`，不使用 root。
+
 ## 文件说明
 
 | 文件 | 作用 | 执行身份 |
