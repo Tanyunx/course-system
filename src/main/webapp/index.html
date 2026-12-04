@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>高校选课系统 - 学生登录</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="page-login">
+
+<main class="login-card">
+    <header class="login-head">
+        <h1>高校选课系统</h1>
+        <p class="subtitle">请使用学号与密码登录</p>
+    </header>
+
+    <form id="login-form" novalidate>
+        <div class="field">
+            <label for="studentId">学号</label>
+            <input id="studentId" name="studentId" type="text"
+                   autocomplete="username" spellcheck="false"
+                   placeholder="请输入学号">
+        </div>
+
+        <div class="field">
+            <label for="password">密码</label>
+            <input id="password" name="password" type="password"
+                   autocomplete="current-password"
+                   placeholder="请输入密码">
+        </div>
+
+        <p id="message" class="message" role="alert" hidden></p>
+
+        <button id="submit-btn" type="submit" class="btn-primary">登录</button>
+    </form>
+
+    <p class="hint">实验账号：20260001 / iwrw094</p>
+</main>
+
+<script src="./js/login.js"></script>
+</body>
+</html>

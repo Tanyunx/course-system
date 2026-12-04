@@ -1,0 +1,31 @@
+# 构建产物
+target/
+*.war
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# Tomcat / 运行期文件
+bin/setenv.bat
+setenv.bat
+logs/
+work/
+temp/
+
+# 数据库与凭证（绝不能提交真实口令）
+.env
+*.env.local
+db/*-local.sql
+db/local-*.sql
+
+# 系统垃圾文件
+.DS_Store
+Thumbs.db
+desktop.ini
