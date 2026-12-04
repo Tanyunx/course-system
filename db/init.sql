@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS course (
 -- 统一实验数据（所有学生完全一致）
 -- ---------------------------------------------------------------------
 INSERT INTO student (student_id, student_name, password) VALUES
-    ('20260001', '张三', 'iwrw094'),
+    ('20260001', '张三', 'demo123'),
     ('20260002', '李四', 'demo456')
 ON DUPLICATE KEY UPDATE
     student_name = VALUES(student_name),

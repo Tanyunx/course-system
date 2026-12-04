@@ -27,6 +27,10 @@ JSON 由 Controller 自行序列化。
 course-system/
 ├── pom.xml
 ├── README.md
+├── view.zip                  # 四个独立源码包（对应四层，见 12.2）
+├── controller.zip
+├── service.zip
+├── dao.zip
 ├── db/
 │   ├── init.sql              # 建库、建表、导入统一实验数据
 │   ├── create-app-user.sql   # 创建只读专用账号 course_app
@@ -45,6 +49,9 @@ course-system/
 
 screenshots/                  # 运行截图（登录页、课程页、空状态）
 ```
+
+四个 ZIP 各含唯一顶层目录（`webapp/`、`controller/`、`service/`、`dao/`），内容与上述目录逐文件一致；
+`model/` 是各层共用的公共契约，只随完整项目提交，不放入任何一个 ZIP。
 
 ---
 
@@ -152,7 +159,7 @@ mvn clean package
 
 | 学号 | 姓名 | 密码 |
 | --- | --- | --- |
-| 20260001 | 张三 | iwrw094 |
+| 20260001 | 张三 | demo123 |
 | 20260002 | 李四 | demo456 |
 
 | 课程编号 | 课程名称 | 教师 | 学分 | 容量 | 剩余 |
@@ -177,7 +184,7 @@ DAO 返回全部 4 门；Service 过滤 `remaining > 0` 后返回 CS001、CS002�
 POST ./api/login
 Content-Type: application/x-www-form-urlencoded; charset=UTF-8
 
-studentId=20260001&password=iwrw094
+studentId=20260001&password=demo123
 ```
 
 | 场景 | HTTP | code |
@@ -217,7 +224,7 @@ Cookie: JSESSIONID=<容器生成>
 | Service（`service/`） | 校验身份、过滤 `remaining > 0` | 不引用 Servlet/HTTP/Session、不维护数据 |
 | DAO（`dao/`） | JDBC 连接、SQL、结果映射、资源释放 | 不做登录校验、不做课程筛选、不用内存数据替代数据库 |
 
-Controller 通过 `new CourseService(new CourseDao())` 完成依赖组装，处理请求时只调用 Service。
+Controller 只依赖 Service：`private final CourseService service = new CourseService();`，由 Service 的无参构造自行创建 DAO（另保留 `CourseService(CourseDao)` 构造用于替换实现）。这样控制层源码中不出现 `edu.course.dao`，依赖方向严格保持 Controller → Service → DAO。
 
 ---
 
@@ -227,7 +234,7 @@ Controller 通过 `new CourseService(new CourseDao())` 完成依赖组装，处�
 
 | 编号 | 测试内容 | 结果 |
 | --- | --- | --- |
-| T01 | 20260001 / iwrw094 登录 | 通过：200、`SUCCESS`、返回张三，跳转课程页 |
+| T01 | 20260001 / demo123 登录 | 通过：200、`SUCCESS`、返回张三，跳转课程页 |
 | T02 | 20260002 / demo456 登录 | 通过：200、`SUCCESS`、返回李四 |
 | T03 | 正确学号 + 错误密码 | 通过：401、`INVALID_CREDENTIALS`，无登录状态 |
 | T04 | 不存在的学号 | 通过：401、`INVALID_CREDENTIALS` |
@@ -241,13 +248,13 @@ Controller 通过 `new CourseService(new CourseDao())` 完成依赖组装，处�
 | T12 | 单独检查 DAO 与 Service | 通过：DAO 返回 4 门，Service 返回 3 门，Student 不含密码 |
 | T13 | 干净环境 Maven 打包 + 部署 | 通过：按 README 初始化数据库并配置环境变量后可构建运行 |
 | T14 | 改 CS003 `remaining` 为 1 再查询 | 通过：CS003 立即出现；恢复为 0 后消失 |
-| T15 | 数据库不可用（撤销 `course_app` 查询权限模拟） | 通过：登录与课程接口均 500、`INTERNAL_ERROR`，未伪装成登录失败或空列表；恢复权限后复测正常 |
+| T15 | 数据库不可用（临时使用无效的数据库连接配置） | 通过：登录接口返回 500、`INTERNAL_ERROR`，未伪装成登录失败或空列表；恢复正确配置后复测正常 |
 
 扩展自测（临时把全部课程 `remaining` 置 0）：Service 返回空列表、接口 `data` 为 `[]`，
 前端显示“暂无可选课程”；测完已用 `db/init.sql` 把数据恢复为统一值。
 
 测试环境：JDK 17.0.21.1 + Tomcat 10.1.62 + MySQL 8.0.44，Windows 11；
-API 用 curl 验证，页面用无头浏览器实测截图。
+API 用 curl 逐项验证，页面在浏览器中实际运行并截图（`login.png` 由无头 Chromium 渲染，其余为登录后实时页面）。
 
 运行截图见 `screenshots/`：
 

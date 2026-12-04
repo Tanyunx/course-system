@@ -17,7 +17,16 @@ public class CourseService {
     private final CourseDao dao;
 
     /**
-     * 接受非 null 的 DAO 实例作为依赖，不在内部另行创建 DAO。
+     * 默认装配：由业务层自行创建 DAO。
+     * 这样控制层只需要认识 Service，不必引用 DAO 包，
+     * 保证依赖方向严格是 Controller → Service → DAO。
+     */
+    public CourseService() {
+        this(new CourseDao());
+    }
+
+    /**
+     * 接受非 null 的 DAO 实例作为依赖，便于替换实现或测试。
      */
     public CourseService(CourseDao dao) {
         if (dao == null) {

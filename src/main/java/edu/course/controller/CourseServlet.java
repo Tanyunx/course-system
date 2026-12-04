@@ -1,6 +1,5 @@
 package edu.course.controller;
 
-import edu.course.dao.CourseDao;
 import edu.course.model.Course;
 import edu.course.service.CourseService;
 
@@ -23,7 +22,7 @@ public class CourseServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private static final String SESSION_ATTR_STUDENT_ID = "studentId";
 
-    private final CourseService service = new CourseService(new CourseDao());
+    private final CourseService service = new CourseService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

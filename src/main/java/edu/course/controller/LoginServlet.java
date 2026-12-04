@@ -1,6 +1,5 @@
 package edu.course.controller;
 
-import edu.course.dao.CourseDao;
 import edu.course.model.Student;
 import edu.course.service.CourseService;
 
@@ -26,7 +25,7 @@ public class LoginServlet extends HttpServlet {
     private static final String SESSION_ATTR_STUDENT_ID = "studentId";
     private static final String FORM_CONTENT_TYPE = "application/x-www-form-urlencoded";
 
-    private final CourseService service = new CourseService(new CourseDao());
+    private final CourseService service = new CourseService();
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
