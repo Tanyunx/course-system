@@ -50,8 +50,8 @@ course-system/
 screenshots/                  # 运行截图（登录页、课程页、空状态）
 ```
 
-四个 ZIP 各含唯一顶层目录（`webapp/`、`controller/`、`service/`、`dao/`），内容与上述目录逐文件一致；
-`model/` 是各层共用的公共契约，只随完整项目提交，不放入任何一个 ZIP。
+`view.zip`、`controller.zip`、`dao.zip` 各含唯一顶层目录（`webapp/`、`controller/`、`dao/`）；`service.zip` 含
+`service/` 与 `model/` 两个顶层目录，将业务逻辑层与其依赖的公共 Model 一并提供。各包内容与上述目录逐文件一致。
 
 ---
 
