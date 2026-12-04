@@ -1,5 +1,6 @@
 package edu.course.controller;
 
+import edu.course.dao.CourseDao;
 import edu.course.model.Course;
 import edu.course.service.CourseService;
 
@@ -22,7 +23,8 @@ public class CourseServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private static final String SESSION_ATTR_STUDENT_ID = "studentId";
 
-    private final CourseService service = new CourseService();
+    /** 按指南 8.1：字段初始化时完成 Service ← DAO 的装配。 */
+    private final CourseService service = new CourseService(new CourseDao());
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

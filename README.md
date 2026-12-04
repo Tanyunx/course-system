@@ -224,7 +224,7 @@ Cookie: JSESSIONID=<容器生成>
 | Service（`service/`） | 校验身份、过滤 `remaining > 0` | 不引用 Servlet/HTTP/Session、不维护数据 |
 | DAO（`dao/`） | JDBC 连接、SQL、结果映射、资源释放 | 不做登录校验、不做课程筛选、不用内存数据替代数据库 |
 
-Controller 只依赖 Service：`private final CourseService service = new CourseService();`，由 Service 的无参构造自行创建 DAO（另保留 `CourseService(CourseDao)` 构造用于替换实现）。这样控制层源码中不出现 `edu.course.dao`，依赖方向严格保持 Controller → Service → DAO。
+装配按指南 8.1 的示例在字段初始化时完成：`private final CourseService service = new CourseService(new CourseDao());`。`CourseService` 只保留指南 7.1 规定的 `CourseService(CourseDao dao)` 构造，自身不创建 DAO。Controller 只调用 Service 的业务方法，`CourseDao` 仅用于装配注入，不参与控制层的任何业务判断；处理请求时不访问 DAO。
 
 ---
 
